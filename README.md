@@ -1,36 +1,157 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thirsty Tippler Website
 
-## Getting Started
+A modern, professional website for Thirsty Tippler - an elevated mobile bar service for weddings and special events.
 
-First, run the development server:
+## 🚀 Getting Started
 
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Project Structure
 
-## Learn More
+```
+thirsty-tippler/
+├── app/                    # Next.js app directory
+│   ├── about/             # About page
+│   ├── booking/           # Booking/Inquiry page
+│   ├── contact/            # Contact page
+│   ├── gallery/            # Gallery page
+│   ├── services/           # Services page
+│   ├── layout.tsx          # Root layout with Header & Footer
+│   ├── page.tsx            # Home page
+│   └── globals.css         # Global styles
+├── components/             # Reusable components
+│   ├── Header.tsx          # Navigation header
+│   └── Footer.tsx          # Footer component
+├── public/                 # Static assets
+│   └── gallery/            # Gallery images (create this folder)
+└── package.json            # Dependencies and scripts
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🎨 Customization Guide
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Update Content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each page is ready for you to customize:
 
-## Deploy on Vercel
+- **Home Page** (`app/page.tsx`): Update hero text, features, and service previews
+- **About Page** (`app/about/page.tsx`): Add your story, mission, and team information
+- **Services Page** (`app/services/page.tsx`): Customize service packages and pricing
+- **Gallery Page** (`app/gallery/page.tsx`): Replace placeholder images with your photos
+- **Contact Page** (`app/contact/page.tsx`): Update contact information and form handling
+- **Booking Page** (`app/booking/page.tsx`): Customize booking form fields
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. Add Images
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a `public/gallery/` directory
+2. Add your gallery images
+3. Update `app/gallery/page.tsx` to use Next.js `Image` component:
+
+```tsx
+import Image from 'next/image';
+
+<Image
+  src="/gallery/your-image.jpg"
+  alt="Description"
+  width={400}
+  height={400}
+  className="object-cover"
+/>
+```
+
+### 3. Update Contact Information
+
+Update contact details in:
+- `components/Footer.tsx`
+- `app/contact/page.tsx`
+
+### 4. Customize Colors
+
+The website uses amber/gold colors as the primary brand color. To change:
+
+1. Update Tailwind classes throughout components (search for `amber-600`, `amber-700`, etc.)
+2. Or configure custom colors in `tailwind.config.ts`
+
+### 5. Form Handling
+
+Currently, forms use placeholder submission logic. To implement:
+
+1. Set up a form service (e.g., Formspree, EmailJS, or your own API)
+2. Update form submission handlers in:
+   - `app/contact/page.tsx`
+   - `app/booking/page.tsx`
+
+## 🛠️ Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+## 📱 Features
+
+- ✅ Responsive design (mobile, tablet, desktop)
+- ✅ Modern UI with Tailwind CSS
+- ✅ SEO-friendly structure
+- ✅ Contact and booking forms
+- ✅ Gallery page ready for images
+- ✅ Professional navigation
+- ✅ Accessible components
+
+## 🎯 Next Steps
+
+1. **Add Your Content**: Replace placeholder text with your actual business information
+2. **Add Photos**: Upload gallery images and update the gallery page
+3. **Set Up Forms**: Connect contact and booking forms to your email service or API
+4. **Customize Branding**: Update colors, fonts, and styling to match your brand
+5. **Add Analytics**: Set up Google Analytics or similar tracking
+6. **SEO Optimization**: Add meta descriptions, Open Graph tags, and structured data
+7. **Deploy**: Deploy to Vercel, Netlify, or your preferred hosting platform
+
+## 📝 Notes
+
+- All pages are fully functional with placeholder content
+- Forms currently use simulated submission (update with real form handling)
+- Gallery uses placeholder images (replace with actual photos)
+- Contact information is placeholder (update with real details)
+
+## 🚢 Deployment
+
+### Deploy to Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import project in [Vercel](https://vercel.com)
+3. Deploy automatically
+
+### Deploy to Other Platforms
+
+Build the project:
+```bash
+npm run build
+```
+
+The `out` directory will contain the static export (if using static export) or follow your platform's Next.js deployment guide.
+
+## 📄 License
+
+Private project for Thirsty Tippler business.
+
+---
+
+**Built with:** Next.js 16, React 19, TypeScript, Tailwind CSS
